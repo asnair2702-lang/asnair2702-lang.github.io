@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Design tokens. Dark = "night drafting room", light = "tracing paper".
+   --------------------------------------------------------------- */
+:root {
+  --bg: #0a0b0d;
+  --bg-2: #0f1114;
+  --panel: #14171b;
+  --line: #23272e;
+  --line-strong: #383d46;
+  --ink: #ede8de;
+  --ink-2: #bdb8ad;
+  --muted: #8f8b82;
+  --accent: #f0a23b;
+  --accent-soft: rgba(240, 162, 59, 0.14);
+  --accent-ink: #0a0b0d;
+  --cool: #8fb3c9;
+  --grid: rgba(237, 232, 222, 0.035);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f2efe7;
+  --bg-2: #ebe7dc;
+  --panel: #faf8f3;
+  --line: #d9d3c5;
+  --line-strong: #b7b0a1;
+  --ink: #15171a;
+  --ink-2: #3a3d42;
+  --muted: #5d5f64;
+  --accent: #a35a00;
+  --accent-soft: rgba(163, 90, 0, 0.1);
+  --accent-ink: #faf8f3;
+  --cool: #3c6683;
+  --grid: rgba(21, 23, 26, 0.05);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-cool: var(--cool);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: clip;
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Drafting grid used behind sheets */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Mono "annotation" text */
+.annot {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+/* Hatched fill, like a section cut */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--line-strong) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+/* Links with a drawn underline */
+.link-draw {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s ease, color 0.2s ease;
+}
+.link-draw:hover, .link-draw:focus-visible { background-size: 100% 1px; color: var(--ink); }
+
+/* Custom cursor: only for fine pointers, and only once JS confirms it. */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
+
+/* Easter egg: drawing mode */
+html.drawing-mode main section,
+html.drawing-mode main article,
+html.drawing-mode main figure,
+html.drawing-mode main h2,
+html.drawing-mode main h3,
+html.drawing-mode main p,
+html.drawing-mode main li,
+html.drawing-mode main button,
+html.drawing-mode main a {
+  outline: 1px dashed color-mix(in srgb, var(--cool) 55%, transparent);
+  outline-offset: 2px;
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(220%); }
+}
+.scroll-cue { animation: scroll-cue 1.8s cubic-bezier(.6,0,.4,1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue { animation: none; }
+}
