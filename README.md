@@ -72,3 +72,5 @@ The Web3Forms key is designed to be public.
 - **Static hosting only.** There is no server. The contact form relies on Web3Forms (a free tier with monthly limits) or the mailto fallback.
 - **Public repo.** GitHub Pages on a free account requires a public repository, so the source is visible. The repo contains no phone number or private documents.
 - **Not shown on purpose.** Ball-mill design details (only the resume-level description is published) and anything not verified from source documents.
+
+**Social preview image:** `src/app/opengraph-image.png` (1200x630). Its original generator is kept in `scripts/opengraph-image.tsx.txt`. To regenerate it, temporarily move that file back to `src/app/opengraph-image.tsx`, build, then copy `out/opengraph-image` over the PNG.
