@@ -2,13 +2,19 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { Sheet } from "../Sheet";
 import { Reveal } from "../Reveal";
 import { experience, leadership } from "@/content/experience";
+import { revision } from "@/content/site";
 
 const MONTHS: Record<string, number> = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-const toM = (s: string) => { const [m, y] = s.split(" "); return Number(y) * 12 + MONTHS[m]; };
+const toM = (s: string) => {
+  if (s === "Present") { const d = new Date(revision.date); return d.getUTCFullYear() * 12 + d.getUTCMonth(); }
+  const [m, y] = s.split(" ");
+  return Number(y) * 12 + MONTHS[m];
+};
+const fromM = (n: number) => `${Object.keys(MONTHS)[n % 12]} ${Math.floor(n / 12)}`;
 
 /** Small schematic glyphs, one per role. */
 function Glyph({ id }: { id: string }) {
@@ -39,17 +45,14 @@ function Glyph({ id }: { id: string }) {
     );
   return (
     <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
-      <rect x="18" y="4" width="12" height="7" {...common} />
-      <line x1="24" y1="11" x2="24" y2="18" {...common} />
-      <line x1="10" y1="18" x2="38" y2="18" {...common} />
-      {[10, 24, 38].map((x) => (
-        <g key={x}>
-          <line x1={x} y1="18" x2={x} y2="26" {...common} />
-          <rect x={x - 5} y="26" width="10" height="6" {...common} />
-          <line x1={x} y1="32" x2={x} y2="38" {...common} />
-          <circle cx={x} cy="41" r="2.5" {...common} />
-        </g>
-      ))}
+      {/* streamlines around a cylinder */}
+      <path d="M2 10 C14 10 16 8 24 8 C32 8 34 10 46 10" {...common} />
+      <path d="M2 17 C12 17 15 13 24 13 C33 13 36 17 46 17" {...common} />
+      <path d="M2 31 C12 31 15 35 24 35 C33 35 36 31 46 31" {...common} />
+      <path d="M2 38 C14 38 16 40 24 40 C32 40 34 38 46 38" {...common} />
+      <line x1="2" y1="24" x2="16" y2="24" {...common} />
+      <line x1="32" y1="24" x2="46" y2="24" {...common} />
+      <circle cx="24" cy="24" r="7" {...common} />
     </svg>
   );
 }
@@ -61,7 +64,7 @@ export function Experience({ index, total }: { index: number; total: number }) {
   const end = Math.max(...experience.map((e) => toM(e.end))) + 1;
   const span = end - start;
   const years: number[] = [];
-  for (let y = Math.ceil(start / 12); y * 12 <= end; y++) years.push(y);
+  for (let y = Math.ceil(start / 12); y * 12 < end; y++) years.push(y);
 
   return (
     <Sheet
@@ -70,7 +73,7 @@ export function Experience({ index, total }: { index: number; total: number }) {
       total={total}
       label="Experience"
       title={<>Where the work<br /><span className="italic text-ink-2">happened.</span></>}
-      lede="Three roles across research, defence manufacturing and engineering education. Open each one for the responsibilities, the contributions and the tools."
+      lede="Doctoral research at IIT Kharagpur, preceded by defence manufacturing at BEL and an industrial research internship. Open each one for the details."
     >
       {/* Gantt: tenure to scale */}
       <Reveal>
@@ -100,7 +103,7 @@ export function Experience({ index, total }: { index: number; total: number }) {
               );
             })}
           </div>
-          <figcaption className="annot mt-10">Fig. 3 · Tenure to scale, May 2024 – Jun 2026</figcaption>
+          <figcaption className="annot mt-10">Fig. 3 · Tenure to scale, {fromM(start)} – present</figcaption>
         </figure>
       </Reveal>
 
@@ -145,6 +148,18 @@ export function Experience({ index, total }: { index: number; total: number }) {
                       <div className="text-accent"><Glyph id={e.id} /></div>
                       <div>
                         <p className="max-w-3xl text-[1.1rem] leading-relaxed text-ink">{e.summary}</p>
+                        {e.link && (
+                          <a
+                            href={e.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-cursor="go"
+                            className="link-draw mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-accent"
+                          >
+                            {e.link.label}
+                            <ArrowUpRight size={13} strokeWidth={1.5} aria-hidden="true" />
+                          </a>
+                        )}
                         <div className="mt-10 grid gap-10 lg:grid-cols-3">
                           <div>
                             <p className="annot text-ink-2">Responsibilities</p>
@@ -152,12 +167,14 @@ export function Experience({ index, total }: { index: number; total: number }) {
                               {e.responsibilities.map((r) => <li key={r} className="flex gap-3"><span className="mt-2.5 h-px w-3 shrink-0 bg-muted" aria-hidden="true" />{r}</li>)}
                             </ul>
                           </div>
-                          <div>
-                            <p className="annot text-ink-2">Contributions</p>
-                            <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed text-ink-2">
-                              {e.contributions.map((r) => <li key={r} className="flex gap-3"><span className="mt-2.5 h-px w-3 shrink-0 bg-accent" aria-hidden="true" />{r}</li>)}
-                            </ul>
-                          </div>
+                          {e.contributions.length > 0 && (
+                            <div>
+                              <p className="annot text-ink-2">Contributions</p>
+                              <ul className="mt-4 space-y-3 text-[0.95rem] leading-relaxed text-ink-2">
+                                {e.contributions.map((r) => <li key={r} className="flex gap-3"><span className="mt-2.5 h-px w-3 shrink-0 bg-accent" aria-hidden="true" />{r}</li>)}
+                              </ul>
+                            </div>
+                          )}
                           <div>
                             <p className="annot text-ink-2">Tools & methods</p>
                             <ul className="mt-4 flex flex-wrap gap-2">

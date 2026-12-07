@@ -4,6 +4,17 @@
 
 export const education = [
   {
+    id: "iitkgp",
+    institution: "IIT Kharagpur",
+    short: "IIT KGP",
+    place: "Kharagpur, West Bengal",
+    degree: "Direct PhD, Mechanical Engineering",
+    years: "2026 – present",
+    result: "Direct PhD",
+    distinction: "Admitted straight from B.Tech, without a master's degree · Advisor: Prof. Shyam Kumar M",
+    coursework: ["Fluid & thermal sciences", "Multiphase flows"],
+  },
+  {
     id: "tkmce",
     institution: "TKM College of Engineering",
     short: "TKMCE",

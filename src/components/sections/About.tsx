@@ -13,7 +13,7 @@ export function About({ index, total }: { index: number; total: number }) {
       total={total}
       label="About"
       title={<>The engineer,<br /><span className="italic text-ink-2">in section.</span></>}
-      lede="Fluid and thermal sciences at the core, then defence procurement, then teaching engineering well. One thread: getting the reasoning right."
+      lede="Fluid and thermal sciences at the core, then defence procurement, now doctoral research at IIT Kharagpur. One thread: getting the reasoning right."
     >
       <div className="grid gap-14 md:grid-cols-12 md:gap-10">
         <Reveal className="md:col-span-4">

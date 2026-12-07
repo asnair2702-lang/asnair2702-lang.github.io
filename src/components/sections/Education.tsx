@@ -22,7 +22,7 @@ export function Education({ index, total }: { index: number; total: number }) {
               <h3 className="display text-[clamp(2rem,3.6vw,3.1rem)] text-ink">{e.institution}</h3>
               <p className="mt-2 text-ink-2">{e.degree} · {e.place}</p>
               {e.coursework.length > 0 && (
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Core coursework">
+                <ul className="mt-6 flex flex-wrap gap-2" aria-label={e.id === "iitkgp" ? "Research area" : "Core coursework"}>
                   {e.coursework.map((c) => <li key={c} className="border border-line-strong px-2.5 py-1 font-mono text-[11px] text-ink-2">{c}</li>)}
                 </ul>
               )}

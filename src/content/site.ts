@@ -16,4 +16,4 @@ export const sections = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export const revision = { rev: "A", date: "2026-12-07" };
+export const revision = { rev: "B", date: "2026-12-07" };

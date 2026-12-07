@@ -17,30 +17,32 @@ export type Experience = {
   contributions: string[];
   tools: string[];
   results?: string[];
+  /** Optional public evidence for the entry. */
+  link?: { href: string; label: string };
 };
 
 export const experience: Experience[] = [
   {
-    id: "franklins",
-    org: "Franklin's Lectures",
-    role: "Subject Matter Expert",
-    domain: "STEM & curriculum development",
-    start: "Mar 2026",
-    end: "Jun 2026",
-    location: "Remote",
+    id: "iitkgp",
+    org: "IIT Kharagpur",
+    orgFull: "Indian Institute of Technology Kharagpur",
+    role: "Direct PhD Scholar",
+    domain: "Mechanical Engineering",
+    start: "Oct 2026",
+    end: "Present",
+    location: "Kharagpur, West Bengal",
     summary:
-      "Curated and reviewed engineering content for professors, and turned syllabi into recorded-course plans.",
+      "Doctoral research in fluid & thermal sciences, Department of Mechanical Engineering, advised by Prof. Shyam Kumar M. Admitted directly after a B.Tech, without a master's degree: a route reserved for B.Tech graduates with an outstanding academic record.",
     responsibilities: [
-      "Evaluated and reviewed technical and scientific content for correctness, clarity and completeness.",
-      "Structured engineering modules into sequences of recorded teaching sessions.",
-      "Compared curricula across academic schemes to identify newly introduced topics and additional recording requirements.",
+      "Doctoral research in fluid & thermal sciences.",
+      "Member of Prof. Shyam Kumar M's group, which studies multiphase flows and sprays with experimental and computational imaging, including digital inline holography and machine learning.",
     ],
-    contributions: [
-      "Identified ambiguities and gaps in reasoning within technical explanations and gave structured feedback.",
-      "Applied consistent evaluation standards to problem-solving methods and conceptual foundations.",
-      "Decided which content needed to be created, updated or reused.",
-    ],
-    tools: ["Technical review", "Curriculum mapping", "Pedagogy & scaffolding"],
+    contributions: [],
+    tools: ["Fluid mechanics", "Multiphase flows", "Heat transfer"],
+    link: {
+      href: "https://www.iitkgp.ac.in/department/ME/faculty/me-d2FXZlRwQy9PSkdzWjZnTkhYSW5WUT09",
+      label: "Listed under Ph.D. students on the group's IIT Kharagpur page",
+    },
   },
   {
     id: "bel",

@@ -16,17 +16,17 @@ export const profile = {
 
   /** Short hero introduction (2–3 sentences). */
   intro:
-    "Mechanical engineer from TKM College of Engineering, ranked 6th in the department with a 9.26 CGPA and GATE XE 2024 AIR 531 in fluid & thermal sciences. I have led the design of a ball mill for lithium-ion battery recycling, sourced electronic modules for defence products at Bharat Electronics, and reviewed engineering content so that it teaches correctly.",
+    "Direct PhD scholar in Mechanical Engineering at IIT Kharagpur, researching fluid & thermal sciences. I came straight from a B.Tech at TKM College of Engineering (rank 6, CGPA 9.26) with GATE XE 2024 AIR 531. Along the way I led the design of a ball mill for lithium-ion battery recycling and sourced electronic modules for defence products at Bharat Electronics.",
 
   /** Used for SEO descriptions and social cards. */
   seoDescription:
-    "Abhishek S Nair is a mechanical engineer (B.Tech, TKM College of Engineering, CGPA 9.26; GATE XE 2024 AIR 531) with experience in defence electronics procurement at BEL, engineering content review, and research on battery recycling and safety.",
+    "Abhishek S Nair is a direct PhD scholar in Mechanical Engineering at IIT Kharagpur, researching fluid & thermal sciences. B.Tech, TKM College of Engineering (CGPA 9.26, rank 6); GATE XE 2024 AIR 531; formerly Deputy Engineer at Bharat Electronics.",
 
   /** About section — told as a story, one paragraph per entry. */
   story: [
     "I'm from Karivellur, in Kannur, Kerala. I finished school as the topper at KV CRPF Peringome with a 10 CGPA, then scored 98.5% in Class XII, in the top 2% of the state.",
     "At TKM College of Engineering I studied mechanical engineering, with a focus on fluid & thermal sciences, thermodynamics, mechanics and computational modelling. I was in the design and steering team of an e-kart that reached a national final, came runner-up in a national CFD competition, and led a ball-mill design project for battery recycling. I graduated sixth in my department with a 9.26 CGPA, and in the same year secured AIR 531 in GATE XE (Fluid & Thermal Sciences).",
-    "After graduating I joined Bharat Electronics as a Deputy Engineer, sourcing and ordering electronic modules for defence products under public procurement rules. In 2026 I moved into engineering education as a Subject Matter Expert, checking technical content for correctness and turning syllabi into teachable sequences.",
+    "After graduating I joined Bharat Electronics as a Deputy Engineer, sourcing and ordering electronic modules for defence products under public procurement rules. In October 2026 I returned to research full time, admitted directly from my B.Tech to the PhD programme in Mechanical Engineering at IIT Kharagpur. A direct PhD skips the master's degree, a route reserved for B.Tech graduates with an outstanding academic record. My research is in fluid & thermal sciences, in the group of Prof. Shyam Kumar M, which studies multiphase flows and sprays through experimental and computational imaging.",
   ],
 
   /**
@@ -34,9 +34,9 @@ export const profile = {
    * Keep it factual; you decide what is public.
    */
   personalChapter: {
-    approved: false,
-    title: "A failure I studied up close",
-    text: "In 2022 a lithium-ion battery went into thermal runaway and I was badly burned. It cost me a year of my degree. I came back, graduated with a 9.26 CGPA, and did what engineers do with a failure: I studied it, both the battery's failure modes and the medicine of burns and recovery.",
+    approved: true,
+    title: "Grit, in practice",
+    text: "In 2022 a serious accident put me in hospital and turned that year into a long recovery. I kept going. I came back to graduate sixth in my department with a 9.26 CGPA, secure AIR 531 in GATE, and go on to a direct PhD at IIT Kharagpur. A setback can change the route; it does not have to change the destination.",
   },
 
   /** How you like to work. Drawn from your resume's own words. */
@@ -47,7 +47,7 @@ export const profile = {
     },
     {
       title: "Check the working, not just the answer",
-      text: "Most errors hide in the reasoning between steps. That is where I look first, whether I'm reviewing a solution, a purchase order or a lesson plan.",
+      text: "Most errors hide in the reasoning between steps. That is where I look first, whether I'm checking a derivation, a simulation or a purchase order.",
     },
     {
       title: "Make it teachable",
@@ -57,8 +57,8 @@ export const profile = {
 
   /** Ambition, phrased from your resume's stated goals. */
   ambition:
-    "I want to apply deep domain knowledge and structured review to the problems where engineering reasoning matters most, including the evaluation and improvement of AI-generated technical solutions.",
+    "I want to apply first-principles reasoning to research problems in fluid & thermal sciences where getting the physics right matters most.",
 
   /** Status line in the hero. Set to "" to hide. */
-  availability: "Open to engineering, research and technical-content roles",
+  availability: "Direct PhD scholar · IIT Kharagpur",
 } as const;

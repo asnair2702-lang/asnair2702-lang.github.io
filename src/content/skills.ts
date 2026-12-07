@@ -7,12 +7,12 @@
 export type Source = { id: string; label: string; short: string; detail: string };
 
 export const sources: Source[] = [
+  { id: "iitkgp", short: "PhD", label: "Direct PhD, IIT Kharagpur", detail: "Mechanical Engineering, fluid & thermal sciences, since Oct 2026" },
   { id: "tkmce", short: "B.Tech", label: "B.Tech, TKMCE", detail: "Mechanical Engineering, CGPA 9.26, rank 6 (2020–24)" },
   { id: "gate", short: "GATE", label: "GATE XE 2024", detail: "Fluid & Thermal Sciences, AIR 531" },
   { id: "nptel", short: "NPTEL", label: "NPTEL · IIT Kanpur", detail: "Finite Element Analysis I (83%) & II (76%)" },
   { id: "umich", short: "UMich", label: "Python for Everybody", detail: "University of Michigan, 2 courses" },
   { id: "bel", short: "BEL", label: "Bharat Electronics", detail: "Deputy Engineer II, Aug 2024 – Feb 2026" },
-  { id: "franklins", short: "Franklin's", label: "Franklin's Lectures", detail: "Subject Matter Expert, Mar – Jun 2026" },
   { id: "hartree", short: "Hartree", label: "Hartree Research", detail: "Research Intern, May – Jul 2024" },
   { id: "ballmill", short: "P-01", label: "Ball-mill project", detail: "Team lead, 2024" },
   { id: "runaway", short: "P-02", label: "Thermal-runaway study", detail: "Independent research, 2024" },
@@ -65,28 +65,6 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    id: "content",
-    title: "Technical content & review",
-    blurb: "Checking reasoning, and making it teachable.",
-    items: [
-      { name: "Technical review & accuracy assessment", sources: ["franklins"] },
-      { name: "Error & reasoning-gap identification", sources: ["franklins"] },
-      { name: "Curriculum mapping & course planning", sources: ["franklins"] },
-      { name: "Pedagogy & scaffolding", sources: ["franklins"] },
-      { name: "Technical writing", sources: ["hartree", "writing"] },
-    ],
-  },
-  {
-    id: "mech",
-    title: "Mechatronics",
-    blurb: "Subject exposure from course planning, not hands-on professional practice.",
-    items: [
-      { name: "Sensors & transducers", sources: ["franklins"], note: "course-planning exposure" },
-      { name: "Encoders, resolvers & synchros", sources: ["franklins"], note: "course-planning exposure" },
-      { name: "Mechanical, electrical, hydraulic & pneumatic actuators", sources: ["franklins"], note: "course-planning exposure" },
-    ],
-  },
-  {
     id: "ops",
     title: "Procurement & operations",
     blurb: "How defence hardware actually gets bought.",
@@ -103,9 +81,11 @@ export const skillGroups: SkillGroup[] = [
     title: "Research & analysis",
     blurb: "Finding out, then writing it down properly.",
     items: [
+      { name: "Doctoral research, fluid & thermal sciences", sources: ["iitkgp"] },
+      { name: "Technical research", sources: ["iitkgp", "runaway", "ballmill"] },
       { name: "Industrial process optimization", sources: ["hartree"] },
-      { name: "Methodological validation", sources: ["hartree", "franklins"] },
-      { name: "Technical research", sources: ["runaway", "ballmill"] },
+      { name: "Methodological validation", sources: ["hartree"] },
+      { name: "Technical writing", sources: ["hartree", "writing"] },
     ],
   },
   {
@@ -115,7 +95,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "Team leadership", sources: ["ballmill", "lead"] },
       { name: "Event & operations coordination", sources: ["lead"] },
-      { name: "Writing for an audience", sources: ["writing", "franklins"] },
+      { name: "Writing for an audience", sources: ["writing"] },
     ],
   },
 ];
