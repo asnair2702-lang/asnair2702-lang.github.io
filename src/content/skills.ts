@@ -12,6 +12,7 @@ export const sources: Source[] = [
   { id: "gate", short: "GATE", label: "GATE XE 2024", detail: "Fluid & Thermal Sciences, AIR 531" },
   { id: "nptel", short: "NPTEL", label: "NPTEL · IIT Kanpur", detail: "Finite Element Analysis I (83%) & II (76%)" },
   { id: "umich", short: "UMich", label: "Python for Everybody", detail: "University of Michigan, 2 courses" },
+  { id: "ccpeeps", short: "CCpeeps", label: "theCCpeeps", detail: "Founding & deployment member, Mar – Sep 2026" },
   { id: "bel", short: "BEL", label: "Bharat Electronics", detail: "Deputy Engineer II, Aug 2024 – Feb 2026" },
   { id: "hartree", short: "Hartree", label: "Hartree Research", detail: "Research Intern, May – Jul 2024" },
   { id: "ballmill", short: "P-01", label: "Ball-mill project", detail: "Team lead, 2024" },
@@ -94,6 +95,7 @@ export const skillGroups: SkillGroup[] = [
     blurb: "Getting groups of people to the same place.",
     items: [
       { name: "Team leadership", sources: ["ballmill", "lead"] },
+      { name: "Startup marketing & engineering services", sources: ["ccpeeps"] },
       { name: "Event & operations coordination", sources: ["lead"] },
       { name: "Writing for an audience", sources: ["writing"] },
     ],

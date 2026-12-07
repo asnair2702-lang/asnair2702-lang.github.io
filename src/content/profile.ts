@@ -9,7 +9,7 @@ export const profile = {
   initials: "A. S. Nair",
   firstName: "Abhishek",
   role: "Mechanical Engineer",
-  location: "Kannur, Kerala, India",
+  location: "Kharagpur, West Bengal, India",
 
   /** Big line under the name in the hero. */
   headline: "Engineering, derived from first principles.",
@@ -26,7 +26,7 @@ export const profile = {
   story: [
     "I'm from Karivellur, in Kannur, Kerala. I finished school as the topper at KV CRPF Peringome with a 10 CGPA, then scored 98.5% in Class XII, in the top 2% of the state.",
     "At TKM College of Engineering I studied mechanical engineering, with a focus on fluid & thermal sciences, thermodynamics, mechanics and computational modelling. I was in the design and steering team of an e-kart that reached a national final, came runner-up in a national CFD competition, and led a ball-mill design project for battery recycling. I graduated sixth in my department with a 9.26 CGPA, and in the same year secured AIR 531 in GATE XE (Fluid & Thermal Sciences).",
-    "After graduating I joined Bharat Electronics as a Deputy Engineer, sourcing and ordering electronic modules for defence products under public procurement rules. In October 2026 I returned to research full time, admitted directly from my B.Tech to the PhD programme in Mechanical Engineering at IIT Kharagpur. A direct PhD skips the master's degree, a route reserved for B.Tech graduates with an outstanding academic record. My research is in fluid & thermal sciences, in the group of Prof. Shyam Kumar M, which studies multiphase flows and sprays through experimental and computational imaging.",
+    "After graduating I joined Bharat Electronics as a Deputy Engineer, sourcing and ordering electronic modules for defence products under public procurement rules. In 2026 I became a founding member of theCCpeeps, an AI and operations-research startup for supply chains, working on deployment, marketing and engineering services. In October 2026 I returned to research full time, admitted directly from my B.Tech to the PhD programme in Mechanical Engineering at IIT Kharagpur. A direct PhD skips the master's degree, a route reserved for B.Tech graduates with an outstanding academic record. My research is in fluid & thermal sciences, in the group of Prof. Shyam Kumar M, which studies multiphase flows and sprays through experimental and computational imaging.",
   ],
 
   /**

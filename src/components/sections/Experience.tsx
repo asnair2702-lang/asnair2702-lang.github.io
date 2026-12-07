@@ -34,6 +34,16 @@ function Glyph({ id }: { id: string }) {
         <circle cx="17" cy="17" r="1.5" fill="currentColor" />
       </svg>
     );
+  if (id === "ccpeeps")
+    return (
+      <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
+        {/* a routed network: depot to nodes */}
+        <polyline points="8,38 18,28 30,32 40,14" {...common} />
+        <polyline points="18,28 22,12 40,14" {...common} strokeDasharray="2 2" />
+        <rect x="4" y="34" width="8" height="8" {...common} />
+        {[[18, 28], [30, 32], [22, 12], [40, 14]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.2" fill="currentColor" />)}
+      </svg>
+    );
   if (id === "hartree")
     return (
       <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
@@ -73,12 +83,12 @@ export function Experience({ index, total }: { index: number; total: number }) {
       total={total}
       label="Experience"
       title={<>Where the work<br /><span className="italic text-ink-2">happened.</span></>}
-      lede="Doctoral research at IIT Kharagpur, preceded by defence manufacturing at BEL and an industrial research internship. Open each one for the details."
+      lede="Doctoral research at IIT Kharagpur, preceded by a founding role at a supply-chain AI startup, defence manufacturing at BEL and an industrial research internship. Open each one for the details."
     >
       {/* Gantt: tenure to scale */}
       <Reveal>
         <figure aria-label="Tenure chart" className="mb-16 hidden md:block">
-          <div className="relative h-[120px] border-b border-line-strong">
+          <div className="relative border-b border-line-strong" style={{ height: `${24 + experience.length * 32}px` }}>
             {years.map((y) => (
               <div key={y} className="absolute bottom-0 top-0 border-l border-dashed border-line" style={{ left: `${((y * 12 - start) / span) * 100}%` }}>
                 <span className="annot absolute -bottom-6 -translate-x-1/2">{y}</span>

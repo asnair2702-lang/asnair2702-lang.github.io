@@ -62,7 +62,7 @@ const jsonLd = {
     email: `mailto:${email}`,
     url: siteUrl,
     image: `${siteUrl}/portrait.jpg`,
-    address: { "@type": "PostalAddress", addressLocality: "Kannur", addressRegion: "Kerala", addressCountry: "IN" },
+    address: { "@type": "PostalAddress", addressLocality: "Kharagpur", addressRegion: "West Bengal", addressCountry: "IN" },
     affiliation: { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Kharagpur" },
     alumniOf: education.filter((e) => e.id !== "iitkgp").map((e) => ({ "@type": "EducationalOrganization", name: e.institution })),
     knowsAbout: ["Thermodynamics", "Fluid mechanics", "Heat transfer", "Finite element analysis", "Computational fluid dynamics", "Machine design"],

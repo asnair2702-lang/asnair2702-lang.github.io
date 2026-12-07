@@ -45,6 +45,27 @@ export const experience: Experience[] = [
     },
   },
   {
+    id: "ccpeeps",
+    org: "theCCpeeps",
+    role: "Founding & Deployment Member",
+    domain: "AI & operations research for supply chains",
+    start: "Mar 2026",
+    end: "Sep 2026",
+    location: "Kerala",
+    summary:
+      "Founding member of an AI and operations-research startup that builds optimization products, automation and data pipelines for supply chains and logistics. DPIIT-recognised, registered with Kerala Startup Mission and incubated at CIE, NIT Calicut.",
+    responsibilities: [
+      "Founding member and part of the deployment team.",
+      "Led marketing and engineering services, listed on the team as Chief Marketing Officer.",
+    ],
+    contributions: [],
+    tools: ["Operations research", "Supply-chain optimization", "Engineering services", "Marketing"],
+    link: {
+      href: "https://www.theccpeeps.com/about",
+      label: "Listed on the theCCpeeps team page",
+    },
+  },
+  {
     id: "bel",
     org: "BEL",
     orgFull: "Bharat Electronics Ltd.",
