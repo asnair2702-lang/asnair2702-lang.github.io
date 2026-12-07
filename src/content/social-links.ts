@@ -15,8 +15,8 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: "GitHub",
-    handle: "",
-    href: "", // filled in once the site's repository exists
+    handle: "asnair2702-lang",
+    href: "https://github.com/asnair2702-lang",
   },
 ];
 
